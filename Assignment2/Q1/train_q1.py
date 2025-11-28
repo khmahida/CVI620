@@ -11,9 +11,9 @@ test_dir = r"C:\Users\14374\Desktop\CVI\Assignment2\Assignment2\Q1\test"
 IMAGE_SIZE = (224, 224)
 BATCH_SIZE = 32
 
-# ---------------------------
+
 # DATA GENERATOR
-# ---------------------------
+
 datagen = ImageDataGenerator(
     preprocessing_function=preprocess_input,
     validation_split=0.2
@@ -84,9 +84,8 @@ resnet_model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["acc
 history_res = resnet_model.fit(train_data, validation_data=val_data, epochs=5)
 
 
-# ---------------------------
+
 # SELECT BEST MODEL
-# ---------------------------
 acc_cnn = max(history_cnn.history["val_accuracy"])
 acc_mnet = max(history_mnet.history["val_accuracy"])
 acc_res = max(history_res.history["val_accuracy"])
@@ -133,7 +132,7 @@ plot_history(history_mnet, "MobileNetV2 Accuracy")
 plot_history(history_res, "ResNet50 Accuracy")
 
 
-# Summary Bar Chart (Best Accuracies)
+# Summary Bar Chart
 acc_values = [acc_cnn, acc_mnet, acc_res]
 model_names = ["CNN", "MobileNetV2", "ResNet50"]
 

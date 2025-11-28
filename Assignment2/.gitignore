@@ -1,0 +1,10 @@
+*.csv
+*.h5
+*.zip
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+__pycache__/
+*.ipynb_checkpoints
